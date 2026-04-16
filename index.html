@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm 50 Từ Vựng: EP46 - Văn hóa Hôn nhân Hàn Quốc</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f6f9; /* Nền xám nhạt thanh lịch */
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+            font-size: 16px; 
+        }
+        .container { max-width: 95%; margin: 0 auto; } 
+        h1 { text-align: center; color: #1a252f; font-size: 1.8em; margin-bottom: 20px; line-height: 1.4;}
+        
+        /* Bảng điểm ghim trên cùng */
+        .score-banner {
+            position: sticky;
+            top: 10px;
+            background: #2c3e50; /* Xanh Navy đậm */
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 100;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- KHUNG CÂU HỎI --- */
+        .question-card { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08); 
+            border-top: 5px solid #d35400; /* Viền Cam đất nồng ấm */
+        }
+        .q-header { 
+            font-size: 1em; 
+            color: #7f8c8d; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+        }
+        .q-word { 
+            font-size: 2.5em; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-bottom: 15px; 
+            text-align: center; 
+        }
+        
+        /* Lưới đáp án */
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+        
+        .opt-btn { 
+            padding: 15px; font-size: 1.1em; border: 2px solid #e0e6ed; 
+            border-radius: 8px; background: #fff; cursor: pointer; 
+            transition: 0.2s; text-align: center; font-weight: bold; color: #34495e;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: #d35400; background: #fdf2e9; }
+        .opt-btn:disabled { cursor: default; }
+        .opt-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        
+        /* --- KHUNG GIẢI THÍCH CHI TIẾT --- */
+        .explanation { 
+            margin-top: 15px; 
+            padding: 15px; 
+            border-radius: 8px; 
+            background: #fdfefe; 
+            border-left: 5px solid #e74c3c; 
+            line-height: 1.6;
+            animation: fadeIn 0.4s ease-in-out;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .correct-ans { 
+            color: #c0392b; 
+            font-size: 1.3em; 
+            display: block; 
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .explanation .meaning { 
+            margin-bottom: 15px; 
+            color: #2c3e50; 
+            font-size: 1.15em; 
+        }
+        
+        /* --- KHU VỰC VÍ DỤ --- */
+        .example-box {
+            background: #f4f6f7; 
+            padding: 15px; 
+            border-radius: 6px; 
+            margin-bottom: 15px; 
+            border-left: 4px solid #2980b9;
+        }
+        .example-box .ex-header strong {
+            font-size: 1.2em;
+            color: #2980b9;
+        }
+
+        .example-box .kr-ex { 
+            font-weight: bold; 
+            font-size: 1.4em; 
+            color: #2980b9;
+            margin-left: 8px; 
+            display: block;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .example-box .vn-ex { 
+            font-size: 1.15em; 
+            color: #34495e; 
+            margin-top: 12px;
+            border-top: 1px dashed #bdc3c7;
+            padding-top: 10px;
+        }
+
+        /* --- PHÂN TÍCH HÁN HÀN --- */
+        .han-viet-box {
+            display: block; 
+            background: #fdf2e9; 
+            color: black; 
+            padding: 12px; 
+            border-radius: 5px; 
+            font-size: 1.15em; 
+            border: 1px solid #f5cba7;
+        }
+        .han-viet-box span { 
+            font-weight: bold; 
+            color: #d35400; 
+            font-size: 1.1em;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài tập Trắc nghiệm: 50 Từ vựng B2-C1<br> Chủ đề: Kết hôn với người Hàn (EP46)</h1>
+    <div class="score-banner" id="score-text">Điểm: 0 / 0 (Đã làm: 0/50)</div>
+    <div id="quiz-container"></div>
+</div>
+
+<script>
+// Dữ liệu 50 từ vựng lấy từ EP46 - Lời ví dụ dài và chi tiết
+const vocabList = [
+    { kr: "배우자", vn: "Người bạn đời, Vợ/Chồng", detail: "Người đã kết hôn và đồng hành cùng mình trong cuộc sống (chỉ chung vợ hoặc chồng).", ex_kr: "한국인이 결혼을 하고 나면 나의 파트너 있잖아요, 그걸 배우자라고 하는데, 배우자의 가족이랑은 어떤 관계가 되는지 이런 거를 좀 간단하게 이야기를 해보려고 합니다.", ex_vn: "Sau khi người Hàn kết hôn thì sẽ có đối tác của mình, người đó gọi là bạn đời. Hôm nay tôi sẽ nói ngắn gọn về việc mình sẽ có mối quan hệ như thế nào với gia đình của bạn đời.", han: "<span>배</span> (Phối: sánh đôi) + <span>우</span> (Ngẫu: cặp) + <span>자</span> (Giả: người)." },
+    { kr: "혼인율", vn: "Tỷ lệ kết hôn", detail: "Tỷ lệ số lượng các cặp đôi đăng ký kết hôn so với dân số trong một thời kỳ nhất định.", ex_kr: "특히나 올해에는 일본 여성과 한국인 남성의 혼인율이 10년 사이에 최대라고 합니다. 혼인율, 결혼율 하면 결혼하는 퍼센테이지입니다.", ex_vn: "Đặc biệt năm nay, tỷ lệ kết hôn giữa phụ nữ Nhật Bản và nam giới Hàn Quốc được cho là cao nhất trong vòng 10 năm qua. Tỷ lệ hôn nhân, tức là phần trăm những người kết hôn.", han: "<span>혼인</span> (Hôn nhân) + <span>율</span> (Suất/Luật: tỷ lệ)." },
+    { kr: "성비", vn: "Tỷ lệ giới tính", detail: "Sự so sánh, chênh lệch số lượng giữa nam giới và nữ giới trong một quần thể.", ex_kr: "성비의 '성'이라는 건 남자와 여자를 뜻하는 성이에요. 그리고 '비'라는 건 몇 대 몇 이런 비율을 말하는 거예요. 그러니까 성비라는 건 남자 몇 대 여자 몇, 이 차이를 이야기하는 겁니다.", ex_vn: "Chữ '성' (Tính) trong '성비' mang nghĩa là giới tính nam và nữ. Còn '비' (Tỷ) nói về tỷ lệ mấy chọi mấy. Tức là tỷ lệ giới tính là để chỉ sự chênh lệch nam bao nhiêu, nữ bao nhiêu.", han: "<span>성</span> (Tính: giới tính) + <span>비</span> (Tỷ: so sánh)." },
+    { kr: "불균형", vn: "Sự mất cân bằng", detail: "Trạng thái không cân đối, bên nhiều bên ít, không bằng nhau.", ex_kr: "이게 왜 이러는 건지 여러분들이 그 이유를 아시나요? 이 첫 번째 이유는 남자와 여자의 성비 불균형 때문입니다.", ex_vn: "Các bạn có biết lý do tại sao lại như thế này không? Lý do đầu tiên chính là do sự mất cân bằng tỷ lệ giới tính giữa nam và nữ.", han: "<span>불</span> (Bất: không) + <span>균형</span> (Quân hành: cân bằng)." },
+    { kr: "결혼 적령기", vn: "Độ tuổi kết hôn, Tuổi cập kê", detail: "Độ tuổi lý tưởng và phù hợp nhất để một người tiến tới hôn nhân theo quan niệm xã hội.", ex_kr: "이렇게 지금 막 결혼하면 딱 좋을 나이 있잖아요, 이걸 결혼 적령기라고 하거든요. 결혼 적령기에 있는 사람들의 성비가 맞지가 않아요. 남자가 조금 더 한국에는 많습니다.", ex_vn: "Cái độ tuổi mà bây giờ kết hôn là vừa đẹp ấy, người ta gọi đó là độ tuổi kết hôn. Tỷ lệ giới tính của những người đang ở độ tuổi kết hôn hiện không cân bằng. Ở Hàn Quốc, nam giới có phần nhiều hơn.", han: "<span>결혼</span> (Kết hôn) + <span>적령</span> (Thích linh: tuổi phù hợp) + <span>기</span> (Kỳ: thời kỳ)." },
+    { kr: "염색체", vn: "Nhiễm sắc thể", detail: "Cấu trúc nằm trong tế bào mang vật chất di truyền (ADN). Nam là XY, nữ là XX.", ex_kr: "남자 아이들은 XY염색체를 가지고 있잖아요? 염색체라는 건 DNA다발입니다. 이 DNA다발을 남자아이들은 XY를 가지고 있고 여자 아이들은 XX를 가지고 있어요.", ex_vn: "Chẳng phải các bé trai đều mang nhiễm sắc thể XY sao? Nhiễm sắc체 là các bó DNA. Các bó DNA này ở bé trai là XY còn ở bé gái là XX.", han: "<span>염색</span> (Nhiễm sắc: bắt màu) + <span>체</span> (Thể: vật thể)." },
+    { kr: "유산", vn: "Sự sảy thai", detail: "Hiện tượng thai nhi chết trong bụng mẹ trước khi được sinh ra (khác với phá thai chủ động).", ex_kr: "남자 아이들은 태어나지 못하고 뱃속에서 죽을 확률이 조금 더 높대요. 이렇게 뱃속에서 아이가 죽는 거를 유산이라고 합니다. 유산이 될 가능성이 남자아이가 조금 더 높대요.", ex_vn: "Nghe nói xác suất bé trai không thể chào đời và chết trong bụng mẹ là cao hơn một chút. Việc em bé chết trong bụng mẹ như vậy gọi là sảy thai. Khả năng sảy thai ở bé trai cao hơn một chút.", han: "<span>유</span> (Lưu: trôi đi/mất đi) + <span>산</span> (Sản: sinh đẻ)." },
+    { kr: "남아선호사상", vn: "Tư tưởng trọng nam khinh nữ (Chuộng con trai)", detail: "Tư tưởng truyền thống của xã hội Á Đông, thích sinh con trai hơn con gái để nối dõi gia tộc.", ex_kr: "왜 지금 한국의 결혼 적령기에 있는 사람들은 남자의 수가 좀 더 많게 된 걸까요? 이게 한국의 남아선호사상 때문입니다. 남아를 좀 더 좋아하는 생각이라는 거예요.", ex_vn: "Tại sao hiện nay số lượng nam giới ở độ tuổi kết hôn tại Hàn Quốc lại nhiều hơn? Đó là do tư tưởng trọng nam khinh nữ của Hàn Quốc. Nghĩa là suy nghĩ thích sinh bé trai hơn.", han: "<span>남아</span> (Nam nhi) + <span>선호</span> (Tuyển hảo: ưa thích) + <span>사상</span> (Tư tưởng)." },
+    { kr: "선호하다", vn: "Ưa chuộng, thích hơn", detail: "Cảm thấy thích và ưu tiên chọn một điều gì đó hơn so với những thứ khác.", ex_kr: "뭔가를 선호한다는 건 좀 더 좋아한다는 거예요. 그리고 사상은 어떤 생각을 사상이라고 합니다.", ex_vn: "Việc 'ưa chuộng' một thứ gì đó có nghĩa là thích nó nhiều hơn. Và 'tư tưởng' là để chỉ một suy nghĩ nào đó.", han: "<span>선</span> (Tuyển: chọn) + <span>호</span> (Hảo: thích)." },
+    { kr: "가문의 대를 잇다", vn: "Nối dõi tông đường", detail: "Sinh con trai để kế thừa tên họ và dòng máu của dòng họ từ đời này sang đời khác.", ex_kr: "아들만이 이름의 성을 가지고 가서 나의 아이에게 물려준다고 생각을 했기 때문이에요. 그렇게 해야 가문의 대를 이어 나갈 수 있다고 생각을 했습니다.", ex_vn: "Đó là vì họ nghĩ rằng chỉ có con trai mới mang theo họ của gia đình và truyền lại cho con cái của mình. Họ tin rằng phải làm như vậy mới có thể nối dõi tông đường dòng họ.", han: "<span>가문</span> (Gia môn) + <span>대</span> (Đại: thế hệ) + <span>잇다</span> (Nối tiếp)." },
+    { kr: "족보", vn: "Gia phả", detail: "Cuốn sách ghi chép lại nguồn gốc, thế hệ, tên tuổi của các thành viên trong một dòng họ.", ex_kr: "가족들이 누가 있었고, 그 밑에 누가 있었고, 이런 거를 책에다가 적거든요? 그런 책을 족보라고 합니다. 근데 이 족보가 쭉 계속 이어지려면 꼭 아들이 있어야 돼요.", ex_vn: "Gia đình từng có những ai, dưới người đó là ai, những điều như vậy người ta ghi chép vào một cuốn sách. Cuốn sách đó gọi là gia phả. Nhưng để gia phả này được nối tiếp mãi thì nhất định phải có con trai.", han: "<span>족</span> (Tộc: gia tộc) + <span>보</span> (Phổ/Bảo: sách ghi chép)." },
+    { kr: "초음파", vn: "Sóng siêu âm", detail: "Kỹ thuật y tế dùng sóng âm tần số cao để nhìn thấy hình ảnh thai nhi hoặc cơ quan nội tạng.", ex_kr: "이게 갑자기 1990년대에 생겨난 게 아니라, 1990년대가 됐을 때 초음파 기술이 나와서 입니다. 이 초음파 기술이 나와서 옛날에는 아기의 성별을 미리 알 수가 없었지만, 이때부터 알 수 있게 된 겁니다.", ex_vn: "Chuyện này không phải đột nhiên xuất hiện vào những năm 1990, mà là do vào những năm 1990 công nghệ siêu âm ra đời. Nhờ công nghệ siêu âm này, nếu như ngày xưa không thể biết trước giới tính thai nhi, thì từ lúc này người ta đã có thể biết được.", han: "<span>초</span> (Siêu: vượt quá) + <span>음파</span> (Âm ba: sóng âm)." },
+    { kr: "산부인과", vn: "Khoa sản, Bệnh viện phụ sản", detail: "Nơi khám chữa bệnh liên quan đến phụ khoa và chăm sóc thai kỳ cho bà bầu.", ex_kr: "초음파라는 게 뭐냐면요, 이제 아기가 생기면 엄마들이 산부인과에 가잖아요. 거기에서 이제 뱃속을 보는데 그 기술을 초음파 기술이라고 합니다.", ex_vn: "Siêu âm là gì nhỉ, khi có thai thì các bà mẹ sẽ đến khoa sản (bệnh viện phụ sản). Việc nhìn vào trong bụng mẹ ở đó, công nghệ đó gọi là công nghệ siêu âm.", han: "<span>산</span> (Sản: sinh đẻ) + <span>부인</span> (Phụ nhân: phụ nữ) + <span>과</span> (Khoa: chuyên khoa)." },
+    { kr: "자궁", vn: "Tử cung", detail: "Cơ quan bên trong cơ thể người phụ nữ, là nơi thai nhi hình thành và lớn lên.", ex_kr: "거기에서 이제 뱃속을 보는데, 특히나 뱃속에 아이가 들어가는 장기를 자궁이라고 하는데, 그 자궁 속을 볼 수 있는 그 기술을 초음파라고 합니다.", ex_vn: "Tại đó họ sẽ nhìn vào trong bụng, đặc biệt cái cơ quan nội tạng chứa em bé trong bụng được gọi là tử cung, và kỹ thuật có thể nhìn vào bên trong tử cung đó được gọi là siêu âm.", han: "<span>자</span> (Tử: con) + <span>궁</span> (Cung: cung điện/nơi ở)." },
+    { kr: "낙태", vn: "Sự phá thai", detail: "Hành động chủ động đình chỉ thai kỳ, lấy thai nhi ra khỏi bụng mẹ khi chưa đến ngày sinh.", ex_kr: "성별을 알게 되고 나서 만약에 딸이면 태어나기 전에 아이를 지워버리는 경우가 생겼어요. 이렇게 아이를 지우는 걸 낙태라고 합니다.", ex_vn: "Sau khi biết được giới tính, nếu là con gái thì đã từng có những trường hợp người ta bỏ đứa bé đi trước khi nó chào đời. Việc bỏ em bé như thế này được gọi là phá thai.", han: "<span>낙</span> (Lạc: rơi rụng) + <span>태</span> (Thai: thai nhi)." },
+    { kr: "태아", vn: "Thai nhi", detail: "Em bé chưa được sinh ra, vẫn đang trong quá trình phát triển trong bụng mẹ.", ex_kr: "아기는 태어나고 나서부터가 아기인 거고, 아직 태어나지 않았으면 뱃속에 있는 이 생명을 태아라고 부릅니다. 이 태아를 떨어뜨린다 해서 낙태라고 부르는 겁니다.", ex_vn: "Em bé thì phải sau khi sinh ra mới gọi là em bé, còn nếu chưa sinh ra thì sinh mệnh trong bụng mẹ này được gọi là thai nhi. Vì 'làm rụng' cái thai nhi này nên mới gọi là 'Lạc thai' (phá thai).", han: "<span>태</span> (Thai) + <span>아</span> (Nhi: trẻ con)." },
+    { kr: "합법", vn: "Hợp pháp", detail: "Đúng với quy định của pháp luật, được luật pháp cho phép.", ex_kr: "한국에서는 작년까지는 초음파로 성별을 알려주는 게 불법이었어요. 근데 이제 이렇게 성별을 알려주는 게 불법이 아니고 합법이 됐습니다.", ex_vn: "Ở Hàn Quốc, cho đến năm ngoái, việc tiết lộ giới tính qua siêu âm vẫn là bất hợp pháp. Nhưng bây giờ việc tiết lộ giới tính như thế này không còn là bất hợp pháp nữa mà đã trở thành hợp pháp.", han: "<span>합</span> (Hợp: phù hợp) + <span>법</span> (Pháp: luật)." },
+    { kr: "불법", vn: "Bất hợp pháp, trái phép", detail: "Vi phạm quy định của luật pháp, bị pháp luật nghiêm cấm.", ex_kr: "한국에서는 작년까지는 초음파로 성별을 알려주는 게 불법이었어요. 그 대신에 힌트 정도만 주었습니다.", ex_vn: "Ở Hàn Quốc, cho đến năm ngoái, việc thông báo giới tính bằng siêu âm là hành vi bất hợp pháp. Thay vào đó, họ chỉ đưa ra những gợi ý mà thôi.", han: "<span>불</span> (Bất: không) + <span>법</span> (Pháp: luật)." },
+    { kr: "시댁", vn: "Nhà chồng", detail: "Gia đình, bố mẹ và họ hàng nhà người chồng (cách gọi tôn kính).", ex_kr: "시댁이라는 거는요, 결혼을 하면 이 여자가 남편을 만나죠, 그리고 그 남편의 부모님이나 가족이 시댁입니다.", ex_vn: "Nhà chồng nghĩa là, khi kết hôn thì người phụ nữ này gặp gỡ người chồng, và bố mẹ hoặc gia đình của người chồng đó chính là 'nhà chồng'.", han: "<span>시</span> (Thị: nhà chồng) + <span>댁</span> (Trạch: nhà - kính ngữ)." },
+    { kr: "처가", vn: "Nhà vợ", detail: "Gia đình, bố mẹ và họ hàng của người vợ.", ex_kr: "남자 쪽의 가족, 이쪽을 시댁이라고 부르고, 여자 쪽, 배우자의 가족들을 처가라고 부릅니다. 처가라는 건 그냥 한자로 아내의 집이라는 뜻이에요.", ex_vn: "Gia đình đằng trai được gọi là nhà chồng (시댁), còn gia đình đằng gái, gia đình của vợ thì gọi là nhà vợ (처가). Nhà vợ, xét theo chữ Hán thì đơn giản mang ý nghĩa là 'nhà của người vợ'.", han: "<span>처</span> (Thê: vợ) + <span>가</span> (Gia: nhà)." },
+    { kr: "며느리", vn: "Con dâu", detail: "Vợ của con trai mình.", ex_kr: "시어머니와 며느리, 이 사이의 관계를 고부관계라고 하는데, 이 둘이 트러블이 생겨서 문제가 생길 때 이걸 고부갈등이라고 합니다.", ex_vn: "Mối quan hệ giữa mẹ chồng và con dâu được gọi là quan hệ mẹ chồng nàng dâu, và khi hai người này xảy ra rắc rối, vấn đề thì đó được gọi là mâu thuẫn mẹ chồng nàng dâu.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "사위", vn: "Con rể", detail: "Chồng của con gái mình.", ex_kr: "한국에서는 “사위는 귀한 손님이다” 이런 말이 있거든요. 사위라는 건 내 딸의 남편이죠. 이런 사위를 한국에서는 귀하게 대해야 된다고 생각하고 있어요.", ex_vn: "Ở Hàn Quốc có câu 'Con rể là vị khách quý'. Con rể chính là chồng của con gái mình. Người Hàn Quốc cho rằng phải đối đãi với con rể một cách trân trọng như vậy.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "구박하다", vn: "Chèn ép, 억 hiếp, mắng mỏ", detail: "Hành động đối xử tệ bạc, bắt bẻ, làm khó dễ và hành hạ tinh thần người khác.", ex_kr: "드라마에서 보면 주인공인 애순이가 시댁에게 엄청 괴롭힘 받잖아요. 이런 식으로 누가 참 못살게 진짜 너무 힘들게 괴롭히는 걸 구박한다고 해요. 시댁이 며느리를 엄청 구박합니다.", ex_vn: "Nếu xem trong phim truyền hình, nhân vật chính Ae-sun bị nhà chồng hành hạ rất nhiều phải không. Cái kiểu một người bắt nạt người khác một cách ác nghiệt, khiến họ khổ sở như vậy được gọi là ức hiếp/chèn ép. Nhà chồng chèn ép con dâu vô cùng.", han: "<span>구</span> (Khu: xua đuổi) + <span>박</span> (Bách: thúc ép/bức bách)." },
+    { kr: "예비", vn: "Dự bị, Sắp tới, Tương lai", detail: "Đứng trước một danh từ để chỉ trạng thái chuẩn bị trở thành điều đó (ví dụ: mẹ chồng tương lai, nhà chồng sắp cưới).", ex_kr: "이 금명이도 결혼 하려고 할 때 시댁을 미리 만나게 되는데, 사실 아직은 시댁이 아니죠. 시댁이 될 사람이니까 예비 시댁이라고 하면 되겠습니다.", ex_vn: "Geum-myeong khi định kết hôn cũng đi gặp nhà chồng trước, nhưng thực ra lúc đó vẫn chưa chính thức là nhà chồng. Vì là những người sẽ trở thành nhà chồng nên có thể gọi là 'nhà chồng tương lai (dự bị)'.", han: "<span>예</span> (Dự: trước) + <span>비</span> (Bị: chuẩn bị)." },
+    { kr: "친정", vn: "Nhà đẻ (của người vợ)", detail: "Gia đình ruột thịt mà người phụ nữ sinh ra và lớn lên (được gọi sau khi cô ấy đã lấy chồng).", ex_kr: "금명이가 결혼을 할 때, 여자의 부모님, 여자의 가족을 친정이라고 하는데, 이 금명이 친정에 직접 만든 곶감을 보냅니다.", ex_vn: "Khi Geum-myeong kết hôn, bố mẹ của cô gái, gia đình của cô gái được gọi là nhà đẻ (친정), và họ đã gửi món hồng treo gió tự tay làm đến nhà đẻ của Geum-myeong.", han: "<span>친</span> (Thân: ruột thịt) + <span>정</span> (Đình: sân/nhà)." },
+    { kr: "곶감", vn: "Hồng treo gió, Hồng khô", detail: "Quả hồng được gọt vỏ và phơi khô ngoài gió, có vị rất ngọt và dẻo.", ex_kr: "이 금명이 친정에 곶감을 보냅니다. 곶감이라는 건 감을 말린 간식이에요. 이 곶감을 직접 만들어서 이걸 보내면서 편지를 써요.", ex_vn: "Họ gửi hồng treo gió đến nhà đẻ của Geum-myeong. Hồng treo gió là món ăn vặt làm từ quả hồng phơi khô. Họ đã tự tay làm hồng treo gió này, gửi đi kèm theo một bức thư.", han: "🌱 <span>Từ thuần Hàn (곶다: cắm/treo + 감: quả hồng).</span>" },
+    { kr: "사바사 (사람 바이 사람)", vn: "Tùy người (Case by case của con người)", detail: "Từ lóng chỉ việc mỗi người một tính cách, một hoàn cảnh khác nhau, không ai giống ai.", ex_kr: "며느리를 귀하게 대해주려고 노력하는 그런 시댁들도 분명히 있습니다. 그러니까 이런 시댁이라는 건 정말 케이스 바이 케이스예요. 사람마다 다르다는 거죠. 줄여서 사바사라고 합니다.", ex_vn: "Chắc chắn cũng có những nhà chồng luôn cố gắng đối đãi trân trọng với con dâu. Cho nên chuyện nhà chồng thực sự là 'Case by case' (tùy hoàn cảnh). Nghĩa là mỗi người mỗi khác. Viết tắt là Sa-ba-sa (Tùy người).", han: "💬 <span>Từ lóng (사람 + By + 사람).</span>" },
+    { kr: "고부갈등", vn: "Mâu thuẫn mẹ chồng nàng dâu", detail: "Sự bất hòa, cãi vã hoặc xích mích giữa mẹ chồng (고) và con dâu (부).", ex_kr: "시어머니와 며느리, 이 둘이 트러블이 생겨서 갈등이 생겨서 이런 문제가 생길 때 이걸 고부갈등이라고 합니다. 이 고부갈등이 한국에서 많이 이야기가 되는 것 같아요.", ex_vn: "Mẹ chồng và con dâu, khi hai người này xảy ra xích mích, mâu thuẫn sinh ra vấn đề thì được gọi là mâu thuẫn mẹ chồng nàng dâu. Có vẻ như mâu thuẫn này được nhắc đến rất nhiều ở Hàn Quốc.", han: "<span>고</span> (Cô: mẹ chồng) + <span>부</span> (Phụ: con dâu) + <span>갈등</span> (Cát đằng: mâu thuẫn)." },
+    { kr: "평등하다", vn: "Bình đẳng", detail: "Mọi người có quyền lợi, địa vị ngang nhau, không có sự phân biệt đối xử.", ex_kr: "애초에요, 시댁, 처가 이런 이름부터가 사실 평등하지는 않습니다. 남자, 여자가 평등하지는 않아요. 집 자체를 좀 더 남자의 집을 높여서 처음부터 부르고 있어요.", ex_vn: "Ngay từ đầu, những cái tên như nhà chồng (시댁) hay nhà vợ (처가) thực chất đã không hề bình đẳng. Nam và nữ không bình đẳng. Ngay từ cách gọi, nhà của người nam đã được tôn lên cao hơn hẳn.", han: "<span>평</span> (Bình: bằng phẳng) + <span>등</span> (Đẳng: cấp bậc)." },
+    { kr: "호칭", vn: "Danh xưng, Cách xưng hô", detail: "Từ dùng để gọi tên hoặc xưng hô với một người dựa trên mối quan hệ, cấp bậc.", ex_kr: "이런 이름이 아닌 무언가로 부를 때, 부르는 것을 호칭이라고 합니다. 근데 호칭도 좀 다릅니다. 아내가 남편의 동생들을 부를 때 도련님, 아가씨라는 호칭을 씁니다.", ex_vn: "Khi gọi ai đó bằng một thứ gì đó không phải tên thật, cách gọi đó được gọi là danh xưng. Nhưng danh xưng cũng có sự khác biệt. Khi người vợ gọi các em của chồng, họ dùng danh xưng là 'Cậu út (도련님)', 'Cô út (아가씨)'.", han: "<span>호</span> (Hô: gọi) + <span>칭</span> (Xưng: xưng tên)." },
+    { kr: "처남", vn: "Em trai vợ", detail: "Người em trai của vợ mình (cách gọi của người chồng).", ex_kr: "예를 들어서 남편은 아내의 남동생을 처남이라고 불러요. 이거는 그냥 한자로 처, 아내의 남동생이라는 그런 뜻이에요.", ex_vn: "Ví dụ, người chồng gọi em trai của vợ là '처남' (Thê nam). Chữ này theo Hán tự đơn giản có nghĩa là em trai của người vợ (Thê).", han: "<span>처</span> (Thê: vợ) + <span>남</span> (Nam: con trai)." },
+    { kr: "처제", vn: "Em gái vợ", detail: "Người em gái của vợ mình (cách gọi của người chồng).", ex_kr: "그리고 아내의 여동생을 처제라고 부릅니다. 이거는 아내의 여동생이라는 그런 뜻이에요.", ex_vn: "Và anh ấy gọi em gái của vợ là '처제' (Thê đệ). Từ này mang ý nghĩa là em gái của vợ.", han: "<span>처</span> (Thê: vợ) + <span>제</span> (Đệ: em)." },
+    { kr: "도련님", vn: "Cậu út, Em trai chồng (Chưa kết hôn)", detail: "Danh xưng tôn kính mà con dâu dùng để gọi em trai chưa vợ của chồng mình.", ex_kr: "근데 아내가 남편의 남동생을 부를 때에는 도련님이라고 부릅니다. 이 도련님 애초에 약간 좀 더 높인 말이거든요.", ex_vn: "Nhưng khi người vợ gọi em trai của chồng thì lại gọi là 'Cậu út' (도련님). Bản thân từ 'Cậu út' này vốn dĩ đã là một từ mang tính tôn kính hơn một chút.", han: "🌱 <span>Từ thuần Hàn (Tôn xưng thời xưa cho con trai chủ nhà).</span>" },
+    { kr: "아가씨", vn: "Cô út, Em gái chồng (Chưa kết hôn)", detail: "Danh xưng tôn kính mà con dâu dùng để gọi em gái chưa chồng của chồng mình.", ex_kr: "남편의 여동생을 부를 때에는 아가씨 이렇게 부릅니다. 예전에 하인들이 주인 딸을 부를 때 아가씨 이런 식으로 불렀어요.", ex_vn: "Khi gọi em gái của chồng thì gọi là 'Cô út' (아가씨). Ngày xưa, những người hầu khi gọi con gái của chủ nhà cũng dùng cách gọi '아가씨' như thế này.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "하인", vn: "Người hầu, Gia nhân", detail: "Người làm công, hầu hạ chủ nhân trong các gia đình quyền quý thời xưa.", ex_kr: "이 도련님, 아가씨 애초에 약간 좀 더 높인 말이거든요. 예전에 하인들이 주인 딸 아들을 부를 때 도련님 그리고 아가씨 이런 식으로 불렀어요.", ex_vn: "Vốn dĩ hai từ 'Cậu út, Cô út' mang ý nghĩa tôn kính hơn. Ngày xưa, những người hầu khi gọi con trai, con gái của chủ nhà đã gọi là Cậu út và Cô út như thế.", han: "<span>하</span> (Hạ: dưới) + <span>인</span> (Nhân: người)." },
+    { kr: "이혼", vn: "Ly hôn", detail: "Chấm dứt quan hệ vợ chồng một cách hợp pháp.", ex_kr: "요즘은 며느리를 괴롭히지 않아요. 그렇게 하면 며느리들도 이혼을 생각할 수밖에 없거든요.", ex_vn: "Dạo này người ta không còn hành hạ con dâu nữa. Bởi vì nếu làm vậy thì các nàng dâu cũng không còn cách nào khác ngoài việc nghĩ đến chuyện ly hôn.", han: "<span>이</span> (Ly: chia xa) + <span>혼</span> (Hôn: kết hôn)." },
+    { kr: "묘하다", vn: "Kỳ lạ, khó tả, gượng gạo", detail: "Cảm giác vi diệu, mơ hồ, vừa ngượng ngùng vừa kỳ cục khó nói thành lời.", ex_kr: "이렇게 가르쳐 주면서 그 호칭을 며느리들이 쓸 수밖에 없는데, 그렇게 쓸 때 약간 묘한 기분이 들어요. 뭔가 나의 위치를 확인하는 것 같고...", ex_vn: "Bị dạy bảo như vậy nên các cô con dâu không còn cách nào khác phải dùng những danh xưng đó, nhưng khi dùng thì lại có một cảm giác rất khó tả (kỳ lạ). Cứ như thể đang phải xác nhận lại vị trí, thân phận của mình vậy...", han: "<span>묘</span> (Diệu: kỳ lạ/vi diệu) + <span>하다</span>." },
+    { kr: "공감하다", vn: "Đồng cảm", detail: "Hiểu và có chung cảm xúc, suy nghĩ với người khác về một vấn đề nào đó.", ex_kr: "이렇게 쓸 때 약간 묘한 기분이 들어요. 여러분들 이거 공감이 되시나요? 다른 분들도 많이들 그렇게 느낀다고 하더라고요.", ex_vn: "Khi dùng cách gọi như vậy sẽ có cảm giác hơi khó tả. Các bạn có đồng cảm với điều này không? Nghe nói nhiều người khác cũng cảm thấy như vậy.", han: "<span>공</span> (Cộng: cùng nhau) + <span>감</span> (Cảm: cảm nhận)." },
+    { kr: "또래", vn: "Cùng lứa tuổi, Đồng trang lứa", detail: "Những người sinh ra trong cùng một khoảng thời gian, có độ tuổi xấp xỉ nhau.", ex_kr: "제 나이 또래만이 아니라 저보다 나이가 더 높으신 분들도 이런 거 때문에 시댁이 불편하다는 사람들이 많이 있습니다.", ex_vn: "Không chỉ những người cùng lứa tuổi với tôi mà ngay cả những người lớn tuổi hơn tôi cũng có rất nhiều người cảm thấy không thoải mái với nhà chồng vì những chuyện như thế này.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "어색하다", vn: "Ngượng ngùng, Gượng gạo", detail: "Cảm giác không tự nhiên, gượng ép khi làm một việc gì đó hoặc trong một mối quan hệ.", ex_kr: "그 호칭을 하려고 하니까 어색하기도 하고, 그리고 그 호칭으로 부를 때마다 나의 위치를 무언가 확인하는 것 같고...", ex_vn: "Định dùng danh xưng đó thì lại thấy ngượng ngùng, và mỗi lần gọi bằng danh xưng ấy thì cứ như thể tôi đang bị bắt phải nhìn nhận lại vị trí thấp kém của mình vậy...", han: "<span>어</span> (Ngữ) + <span>색</span> (Sắc: ngượng nghịu)." },
+    { kr: "명절", vn: "Ngày lễ tết", detail: "Những ngày lễ lớn truyền thống trong năm của một quốc gia (như Tết Nguyên Đán, Tết Trung Thu).", ex_kr: "예를 들자면 무조건 시댁이 먼저라는 문화가 약간 남아 있습니다. 그래서 명절이 되면 당연히 시댁부터 가야 된다, 이렇게 생각하시는 시댁이 아직도 좀 있는 편이에요.", ex_vn: "Ví dụ như văn hóa 'nhà chồng phải là ưu tiên số một' vẫn còn sót lại một chút. Cho nên khi đến ngày lễ tết, vẫn có khá nhiều nhà chồng mang suy nghĩ rằng 'Đương nhiên phải về nhà chồng trước tiên'.", han: "<span>명</span> (Danh: nổi tiếng) + <span>절</span> (Tiết: ngày lễ)." },
+    { kr: "귀하다", vn: "Quý giá", detail: "Rất có giá trị, hiếm có, cần được trân trọng và giữ gìn.", ex_kr: "생각보다 명절이라는 게 정말 귀한 그런 휴일이잖아요. 근데 그 휴일에 두 집을 왔다갔다 하는 게 생각보다 피곤할 수가 있거든요.", ex_vn: "Thật ra ngày lễ tết là một kỳ nghỉ vô cùng quý giá mà. Nhưng trong kỳ nghỉ đó mà cứ phải chạy đi chạy lại giữa hai nhà thì có thể sẽ mệt mỏi hơn bạn nghĩ đấy.", han: "<span>귀</span> (Quý: cao quý/quý giá) + <span>하다</span>." },
+    { kr: "허락하다", vn: "Cho phép, Chấp thuận", detail: "Đồng ý cho người khác làm một việc gì đó.", ex_kr: "아무래도 동양 쪽에서는 “내가 허락해야지만 너희들이 결혼할 수 있다” 이런 게 좀 있는 것 같습니다.", ex_vn: "Có vẻ như ở phương Đông vẫn có tư tưởng kiểu 'Tao phải cho phép thì tụi mày mới được kết hôn'.", han: "<span>허</span> (Hứa: đồng ý) + <span>락</span> (Lạc: vui lòng/chấp nhận)." },
+    { kr: "동양", vn: "Phương Đông", detail: "Các nước thuộc khu vực Châu Á, mang văn hóa Á Đông truyền thống.", ex_kr: "아무래도 동양 쪽에서는 부모들이 그 나의 자녀의 배우자를 인정해야 된다는 그런 게 좀 있는 것 같아요.", ex_vn: "Có lẽ ở các nước phương Đông, vẫn còn tồn tại quan niệm rằng cha mẹ phải là người công nhận người bạn đời của con cái mình.", han: "<span>동</span> (Đông) + <span>양</span> (Dương: đại dương)." },
+    { kr: "서양", vn: "Phương Tây", detail: "Các nước thuộc Châu Âu, Châu Mỹ với nền văn hóa phương Tây.", ex_kr: "택시 아저씨가 “며느리 했으면 좋겠다!” 이런 이야기를 했는데, 이런 게 서양에서는 정말 흔하지 않은 일이라고 했거든요.", ex_vn: "Bác tài xế taxi đã nói những câu như 'Ước gì cháu làm con dâu bác!', cô ấy bảo rằng những chuyện thế này ở phương Tây thực sự là việc rất hiếm gặp.", han: "<span>서</span> (Tây) + <span>양</span> (Dương: đại dương)." },
+    { kr: "기준", vn: "Tiêu chuẩn", detail: "Căn cứ, mốc quy định để đánh giá hoặc so sánh một thứ gì đó.", ex_kr: "또 아무래도 좀 가정을 이끌어갈 수 있을 정도의 그런 돈은 벌 수 있어야겠죠? 어떤 그분들의 기준이 있을 거예요. 그거를 맞추지 않으면 좀 어려울 수가 있기는 하겠네요.", ex_vn: "Ngoài ra thì dù sao cũng phải kiếm được đủ tiền để gánh vác gia đình chứ nhỉ? Chắc hẳn các bậc phụ huynh đó sẽ có những tiêu chuẩn riêng. Nếu không đáp ứng được tiêu chuẩn đó thì quả thực cũng sẽ hơi khó khăn.", han: "<span>기</span> (Cơ: nền tảng) + <span>준</span> (Chuẩn: chuẩn mực)." },
+    { kr: "방어하다", vn: "Phòng thủ, Bảo vệ", detail: "Che chắn, đứng ra lên tiếng bảo vệ người khác khỏi sự công kích hoặc những tình huống khó khăn.", ex_kr: "내 배우자가 내 부모님이 문제가 있다는 걸 알고 잘 이렇게 방어를 해준다던지, 아니면 잘 이야기를 한다던지 그렇게 해준다면 그 배우자를 믿고 도전해 볼 수도 있겠죠.", ex_vn: "Nếu người bạn đời của mình biết rằng bố mẹ họ có vấn đề, và đứng ra bảo vệ mình thật tốt, hoặc biết cách nói chuyện khéo léo với họ, thì mình hoàn toàn có thể tin tưởng người đó và thử tiến tới xem sao.", han: "<span>방</span> (Phòng: phòng vệ) + <span>어</span> (Ngự: chống đỡ)." },
+    { kr: "대들다", vn: "Cãi lại, Chống đối", detail: "Có thái độ hoặc lời nói phản kháng một cách mạnh mẽ, thiếu tôn trọng đối với người lớn hơn.", ex_kr: "한국에서는 사실 어른들에게 대들면 안된다, 어른들의 말은 무조건 들어야 된다, 이런 말도 있지만...", ex_vn: "Thực ra ở Hàn Quốc có quan niệm rằng tuyệt đối không được cãi lại người lớn, người lớn nói gì là phải nghe theo vô điều kiện, tuy nhiên...", han: "🌱 <span>Từ thuần Hàn (대: đối đầu + 들다: nâng lên).</span>" },
+    { kr: "당당하다", vn: "Đường hoàng, Tự tin", detail: "Thái độ hiên ngang, tự tin vào bản thân, không e dè sợ sệt.", ex_kr: "그쪽에서 먼저 너무 심하게 사람 대 사람으로서 예의를 안 지킨다면 “그러시지 않았으면 좋겠습니다” 이런 걸 또 당당하게 이야기할 수 있어야 된다고 생각해요.", ex_vn: "Nhưng nếu bên kia là người bắt đầu có những lời lẽ quá đáng, không giữ phép lịch sự cơ bản giữa người với người, thì tôi nghĩ chúng ta cũng cần phải biết tự tin, đường hoàng lên tiếng rằng 'Mong bác đừng làm như vậy'.", han: "<span>당</span> (Đường: chính đáng) + <span>당</span> (Đường: hiên ngang)." },
+    { kr: "인간관계", vn: "Mối quan hệ con người", detail: "Sự kết nối, giao tiếp và qua lại giữa con người với nhau trong xã hội.", ex_kr: "가족은 내가 남편을 선택했을 때 그냥 자동으로 딸려 오는 인간관계이니까, 이 사람들이랑 더 친해지지 못한다고 너무 아쉽게 생각하지 않으려고 합니다.", ex_vn: "Gia đình chồng vốn dĩ chỉ là một mối quan hệ con người đi kèm tự động khi tôi chọn người chồng này, thế nên tôi cố gắng không cảm thấy quá tiếc nuối khi không thể trở nên thân thiết hơn với những người đó.", han: "<span>인간</span> (Nhân gian: con người) + <span>관계</span> (Quan hệ)." }
+];
+
+// Trộn mảng 50 từ
+vocabList.sort(() => 0.5 - Math.random());
+
+// Tạo cấu trúc câu hỏi
+const quizData = vocabList.map((item, index) => {
+    let pool = vocabList.filter((_, i) => i !== index);
+    pool.sort(() => 0.5 - Math.random());
+    let distractors = [pool[0].vn, pool[1].vn, pool[2].vn];
+    
+    let options = [...distractors, item.vn];
+    options.sort(() => 0.5 - Math.random());
+    
+    return {
+        kr: item.kr,
+        options: options,
+        correctIndex: options.indexOf(item.vn),
+        answerText: item.vn,
+        detail: item.detail,
+        ex_kr: item.ex_kr,
+        ex_vn: item.ex_vn,
+        han: item.han
+    };
+});
+
+let score = 0;
+let answeredCount = 0;
+const container = document.getElementById('quiz-container');
+
+function renderQuiz() {
+    let html = '';
+    quizData.forEach((q, qIndex) => {
+        html += `
+        <div class="question-card" id="q-card-${qIndex}">
+            <div class="q-header">Câu ${qIndex + 1} / 50</div>
+            <div class="q-word">${q.kr}</div>
+            <div class="options" id="opts-${qIndex}">
+                ${q.options.map((opt, oIndex) => `
+                    <button class="opt-btn" onclick="checkAns(${qIndex}, ${oIndex}, this)">${opt}</button>
+                `).join('')}
+            </div>
+            
+            <div class="explanation" id="exp-${qIndex}" style="display:none;">
+                <strong class="correct-ans">✅ Đáp án đúng: ${q.answerText}</strong>
+                <div class="meaning"><em>Giải nghĩa:</em> ${q.detail}</div>
+                
+                <div class="example-box">
+                    <div class="ex-header">
+                        📖 <strong>Ví dụ trích từ Podcast:</strong> 
+                        <span class="kr-ex">"${q.ex_kr}"</span>
+                    </div>
+                    <div class="vn-ex">➔ ${q.ex_vn}</div>
+                </div>
+
+                <div class="han-viet-box">🔍 <strong>Phân tích:</strong> ${q.han}</div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function checkAns(qIndex, selectedIndex, btnElement) {
+    const q = quizData[qIndex];
+    const optionsDiv = document.getElementById(`opts-${qIndex}`);
+    const buttons = optionsDiv.querySelectorAll('.opt-btn');
+    
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+            btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+            btn.classList.add('wrong');
+        }
+    });
+    
+    answeredCount++;
+    if (selectedIndex === q.correctIndex) {
+        score++;
+    }
+    
+    document.getElementById('score-text').innerText = `Điểm: ${score} / ${answeredCount} (Đã làm: ${answeredCount}/50)`;
+    document.getElementById(`exp-${qIndex}`).style.display = 'block';
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
